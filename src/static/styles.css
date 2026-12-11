@@ -617,6 +617,9 @@ footer {
   position: absolute;
   top: 10px;
   right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 #user-status {
@@ -666,9 +669,177 @@ footer {
 }
 
 .announcement-banner {
-  background-color: var(--success);
-  color: white;
-  text-align: center;
-  padding: 15px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  background: #e8f5e9;
+  color: #174e20;
+  padding: 12px 18px;
+  margin-bottom: 8px;
+  border: 1px solid #b5d8b8;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.announcement-load-error {
+  color: var(--error);
+  padding: 10px;
+}
+
+#announcements-dialog {
+  width: min(940px, calc(100% - 32px));
+  max-height: min(780px, calc(100% - 32px));
+  margin: auto;
+  padding: 28px;
+  border: 0;
+  border-radius: 16px;
+  color: var(--text-primary);
+  box-shadow: 0 24px 70px rgba(0, 0, 30, 0.3);
+}
+
+#announcements-dialog::backdrop {
+  background: rgba(11, 18, 49, 0.68);
+}
+
+.announcements-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.announcements-dialog-header h2 {
+  color: var(--primary);
+  font-size: 1.5rem;
+  margin: 4px 0;
+}
+
+.announcements-dialog-header p,
+.announcement-hint,
+.announcement-item-dates {
+  color: var(--text-secondary);
+}
+
+.announcements-dialog-header .announcements-eyebrow {
+  color: var(--primary-light);
+  font-size: 0.7rem;
   font-weight: bold;
+  letter-spacing: 0.12em;
+}
+
+.dialog-close {
+  align-self: flex-start;
+  background: #f0f1f8;
+  color: var(--primary);
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
+.announcements-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 0.85fr);
+  gap: 24px;
+}
+
+.announcement-list-panel h3,
+.announcement-form h3 {
+  color: var(--primary);
+  margin-bottom: 5px;
+}
+
+.announcement-hint {
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+}
+
+.announcements-list {
+  display: grid;
+  gap: 10px;
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+.announcement-item, .announcement-empty {
+  border: 1px solid #e1e4f0;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.announcement-empty {
+  color: var(--text-secondary);
+  background: #f8f9fd;
+}
+
+.announcement-status {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 3px 8px;
+  background: #e5f4e8;
+  color: #246231;
+  font-size: 0.7rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.announcement-status.scheduled { background: #e6edff; color: #263d8d; }
+.announcement-status.expired { background: #f0f0f0; color: #555; }
+
+.announcement-item-message {
+  margin: 8px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.announcement-item-dates { font-size: 0.78rem; }
+.announcement-item-actions { display: flex; gap: 8px; margin-top: 10px; }
+.announcement-item-actions button, .secondary-button {
+  background: #eef0f8;
+  color: var(--primary);
+}
+.announcement-item-actions .delete-announcement { color: #a42121; background: #fff0ef; }
+
+.announcement-form {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 7px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #f5f6fb;
+}
+
+.announcement-form label { font-weight: bold; margin-top: 6px; }
+.announcement-form label span { font-weight: normal; color: var(--text-secondary); }
+.announcement-form input, .announcement-form textarea {
+  width: 100%;
+  border: 1px solid #c8cddd;
+  border-radius: 6px;
+  background: white;
+  color: var(--text-primary);
+  padding: 10px;
+  font: inherit;
+}
+.announcement-form textarea { resize: vertical; }
+.announcement-form-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.announcement-form button { padding: 10px 14px; }
+.announcement-feedback { border-radius: 8px; padding: 10px 12px; margin-bottom: 16px; }
+.announcement-feedback.success { background: #e8f5e9; color: #174e20; }
+.announcement-feedback.error { background: #ffebee; color: #9c2020; }
+#announcements-dialog :focus-visible { outline: 3px solid #ff9a3d; outline-offset: 2px; }
+#announcements-dialog button:disabled { opacity: 0.6; cursor: wait; }
+
+@media (max-width: 900px) {
+  #user-controls { position: static; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+}
+
+@media (max-width: 600px) {
+  #announcements-dialog { padding: 20px; }
+  .announcements-layout { grid-template-columns: 1fr; }
+  .announcements-list { max-height: 260px; }
 }
